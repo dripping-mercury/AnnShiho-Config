@@ -54,10 +54,12 @@ public class Mod : ModBase // <= Do not Remove.
             if (Directory.Exists(patchFolder))
             {
                 _logger.WriteLine($"Found AnnShiho R&V patch at {patchFolder}.");
-                bfEmu.AddDirectory(Path.Combine(patchFolder, "BF"));
-                bmdEmu.AddDirectory(Path.Combine(patchFolder, "BF"));
-                bmdEmu.AddDirectory(Path.Combine(patchFolder, "BMD"));
-                pakEmu.AddDirectory(Path.Combine(patchFolder, "PAK"));
+                var bfDir = Path.Combine(patchFolder, "BF");
+                var bmdDir = Path.Combine(patchFolder, "BMD");
+                var pakDir = Path.Combine(patchFolder, "PAK");
+                if (Directory.Exists(bfDir)) { bfEmu.AddDirectory(bfDir); bmdEmu.AddDirectory(bfDir); }
+                if (Directory.Exists(bmdDir)) bmdEmu.AddDirectory(bmdDir);
+                if (Directory.Exists(pakDir)) pakEmu.AddDirectory(pakDir);
             }
             else
             {
